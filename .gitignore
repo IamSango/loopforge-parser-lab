@@ -1,0 +1,49 @@
+# Sensitive local configuration and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+.secrets/
+secrets/
+credentials.json
+secrets.json
+secrets.toml
+secrets.yaml
+secrets.yml
+
+# Private evaluation assets
+/private/
+/protected/
+/fixtures/private/
+/fixtures/protected/
+/fixtures/holdout/
+/evaluation/private/
+/evaluation/protected/
+/evaluation/holdout/
+
+# Python and development artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Temporary execution artifacts
+.tmp/
+tmp/
+temp/
+*.tmp
+*.log
+.loopforge/
+run-artifacts/
+execution-artifacts/
