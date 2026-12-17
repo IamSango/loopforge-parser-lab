@@ -9,6 +9,7 @@ description = "Simulated e-commerce environment and parser application for LoopF
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "beautifulsoup4>=4.13,<5",
     "pydantic>=2,<3",
 ]
 

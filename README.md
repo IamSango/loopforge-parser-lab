@@ -70,6 +70,26 @@ nonblank. Invalid model inputs raise Pydantic `ValidationError`; the parser choo
   must bound payload and token sizes and reject native decimals whose estimated fixed-point length
   exceeds the output budget **before formatting**, using coefficient length and exponent.
 
+## Baseline product parser
+
+```python
+from parser_lab.parser import parse_product
+
+result = parse_product(html)  # Pass decoded HTML, not a filename or URL.
+```
+
+The parser uses Beautiful Soup with `html.parser` and returns `ProductExtraction` or
+`ExtractionFailure`. It checks for one `article.product-detail`, then the identifier, title
+and availability. Only the four baseline availability labels are supported; an unexpected
+label is invalid. Optional selectors are checked in order: `price`, `original_price`,
+`currency`, `seller`, `rating`. Missing optional elements become null; blank or duplicate
+matches fail, even for identical duplicates. Final contract validation handles decimal text
+and cross-field constraints. Non-string input raises `TypeError`; unexpected errors propagate.
+
+Only the established baseline layout is supported. A missing selector does not prove the
+information is absent from the page. Recovery of malformed HTML may misinterpret content,
+and a contract-valid result does not establish semantic correctness.
+
 ## Validation
 
 ```bash
