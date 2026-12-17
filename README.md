@@ -92,6 +92,42 @@ Only the established baseline layout is supported. A missing selector does not p
 information is absent from the page. Recovery of malformed HTML may misinterpret content,
 and a contract-valid result does not establish semantic correctness.
 
+## Development layout mutations
+
+After setup, run `uv run --locked pytest -v tests/test_layout_mutations.py` from this
+checkout. To inspect the incidents, run this snippet with `uv run --locked python`.
+
+```python
+from pathlib import Path
+from parser_lab.layout_mutations import LayoutMutation, mutate_layout
+from parser_lab.parser import parse_product
+
+html = Path("fixtures/development/baseline-000001.html").read_text(encoding="utf-8")
+print("baseline", parse_product(html))
+for variant in LayoutMutation:
+    print(variant.value, parse_product(mutate_layout(html, variant)))
+```
+
+The baseline sells for EUR 79.90 with EUR 99.90 crossed out. Each example starts
+from that same input and changes only CSS classes within one `article.product-detail`.
+
+| Variant | Layout change | Unchanged parser result |
+|---|---|---|
+| `rename_product_title` | Rename the nonempty `h1.product-title` to `.listing-title` | Explicit `missing_mandatory_field` for `product_name` |
+| `rename_current_price` | Rename `span.current-price` to `.selling-price` | Success with `price=None` despite the visible 79.90 |
+| `misleading_discount` | Also rename `del.original-price` to `.current-price` | Success with `price=99.90` and `original_price=None` |
+
+Price changes require one `.product-pricing` block and a nonnegative plain decimal
+selling price. The discount requires a strictly higher crossed-out amount, compared
+as exact decimals from the HTML. Missing or ambiguous targets, destination class
+collisions, repeated application and unknown variants raise `ValueError`.
+
+The helper returns HTML in memory. Serialization can normalize formatting and
+entity spelling. These controlled layouts preserve the displayed values and roles.
+The contract allows null prices and checks price ordering only when both values
+exist. It cannot tell which amount was crossed out. These development cases
+demonstrate parser behavior and supply no trusted expectations for verification.
+
 ## Validation
 
 ```bash
