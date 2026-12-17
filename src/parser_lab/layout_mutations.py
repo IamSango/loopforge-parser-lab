@@ -50,7 +50,10 @@ def mutate_layout(html: str, mutation: LayoutMutation) -> str:
     else:
         pricing = _one(article, ".product-pricing")
         current = _one(pricing, ".current-price")
-        if current.name != "span" or "original-price" in current.get_attribute_list("class"):
+        if current.name != "span" or pricing.select_one(
+            ".current-price.original-price, .original-price .current-price, "
+            ".current-price .original-price"
+        ):
             raise ValueError("Expected a distinct selling price in a span")
         selling = _amount(current)
         _rename(article, current, "current-price", "selling-price")

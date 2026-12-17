@@ -132,6 +132,22 @@ def test_rejects_unsuitable_layout(mutation, old, new):
         mutate_layout(SYNTHETIC.replace(old, new), mutation)
 
 
+@pytest.mark.parametrize("mutation", [PRICE, DISCOUNT])
+@pytest.mark.parametrize(
+    "prices",
+    [
+        '<del class="original-price">9<span class="current-price">1</span></del>',
+        '<span class="current-price">1<b><del class="original-price">9</del></b></span>',
+        '<span class="current-price original-price">1</span>',
+    ],
+    ids=["selling-inside-original", "original-inside-selling", "shared-element"],
+)
+def test_rejects_overlapping_prices(prices, mutation):
+    html = f'<article class="product-detail"><div class="product-pricing">{prices}</div></article>'
+    with pytest.raises(ValueError):
+        mutate_layout(html, mutation)
+
+
 def test_unknown_mutation():
     with pytest.raises(ValueError):
         mutate_layout(SYNTHETIC, "unknown")
