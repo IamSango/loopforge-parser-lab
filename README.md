@@ -2,6 +2,8 @@
 
 This repository contains the simulated e-commerce environment, parser application, and approved development fixtures used by LoopForge. Private verification and holdout evaluation assets must remain outside the repository.
 
+
+Development routing: [AGENTS.md](AGENTS.md) and [CONTEXT.md](CONTEXT.md).
 ## Requirements
 
 - Python 3.12

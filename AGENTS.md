@@ -1,15 +1,10 @@
 # LoopForge Parser Lab — Repository Instructions
 
-These instructions supplement the workspace-level `AGENTS.md`.
+Read [CONTEXT.md](CONTEXT.md) for source and fixture routing. This repository owns the parser and approved development inputs; orchestration and trusted verification belong to the separate LoopForge engine.
 
-## Scope and layout
+When working in the assembled workspace, follow the parent AGENTS.md, shared standards/security rules and assigned task. A standalone checkout still requires explicit scope and approval.
 
-- `src/parser_lab/`: simulated website and parser application.
-- `tests/`: automated tests.
-- `fixtures/development/`: approved, non-sensitive development fixtures only.
-- Keep automation orchestration and trusted verification in the sibling LoopForge repository.
-
-## Fixture boundary
-
-- Never add private, protected-verification, or holdout evaluation assets to this repository.
-- Treat runtime-generated HTML, logs, and execution output as temporary artifacts rather than fixtures.
+- Never add private, protected-verification or holdout data to this repository.
+- Treat generated runtime HTML, logs and outputs as temporary artifacts, not approved fixtures.
+- Do not import LoopForge, access catalogue/expected evaluation records or introduce network/AI fallback in the deterministic parser without an approved design change.
+- Use Python 3.12, uv, Pytest and Ruff. Do not weaken tests/security or commit/push without approval.
